@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Georgia&family=Source+Sans+Pro:wght@400;600;700&family=Source+Code+Pro&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #292929;
+    background: #fff;
+    line-height: 1.8;
+    font-size: 18px;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* Header */
+  .article-header { margin-bottom: 40px; }
+  .article-header h1 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+    margin-bottom: 12px;
+  }
+  .article-header .subtitle {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+    color: #757575;
+    margin-bottom: 8px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6B73FF, #000DFF);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 16px;
+  }
+  .author-name { color: #292929; font-weight: 600; }
+  .read-time { color: #757575; }
+
+  /* Body */
+  p { margin-bottom: 20px; }
+  
+  h2 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+    margin-top: 48px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  h3 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #000;
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 24px;
+    margin-bottom: 6px;
+  }
+
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+
+  blockquote {
+    border-left: 3px solid #000;
+    padding-left: 20px;
+    margin: 24px 0;
+    font-style: italic;
+    color: #555;
+  }
+
+  code {
+    font-family: 'Source Code Pro', monospace;
+    background: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 15px;
+  }
+
+  .highlight-box {
+    background: #f9f9f9;
+    border-left: 4px solid #6B73FF;
+    padding: 20px 24px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 17px;
+  }
+  .highlight-box strong { color: #000; }
+
+  .divider {
+    width: 100%;
+    text-align: center;
+    margin: 48px 0;
+    color: #ccc;
+    font-size: 24px;
+    letter-spacing: 12px;
+  }
+
+  /* Diagram containers */
+  .diagram {
+    margin: 32px 0;
+    text-align: center;
+  }
+  .diagram svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .diagram-caption {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+    color: #757575;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .tag {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 13px;
+    background: #f2f2f2;
+    color: #555;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* Footer */
+  .article-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #e6e6e6;
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 15px;
+    color: #757575;
+    line-height: 1.7;
+  }
+  .article-footer a { color: #6B73FF; text-decoration: none; }
+  .article-footer a:hover { text-decoration: underline; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 16px;
+    font-family: 'Source Sans Pro', sans-serif;
+  }
+  th {
+    background: #f4f4f4;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid #ddd;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .formula {
+    text-align: center;
+    margin: 20px 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 16px;
+    color: #333;
+    background: #fafafa;
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  .class-label {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6B73FF;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="article-header">
+  <h1>Everything I Learned from Stanford's LLM Course — In One Guide</h1>
+  <div class="subtitle">A complete walkthrough of Transformers & Large Language Models, from tokenization to reasoning agents — based on Stanford's CME 295.</div>
+  <div class="author-row">
+    <div class="author-avatar">RL</div>
+    <div>
+      <div class="author-name">Raphael Lima</div>
+      <div class="read-time">35 min read · 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO DIAGRAM -->
+<div class="diagram">
+<svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6B73FF"/>
+      <stop offset="100%" style="stop-color:#000DFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="30" width="120" height="55" rx="8" fill="#6B73FF" opacity="0.9"/>
+  <text x="60" y="55" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">TOKENIZE</text>
+  <text x="60" y="72" text-anchor="middle" fill="#d4d6ff" font-family="Source Sans Pro" font-size="9">Text → Tokens</text>
+  <path d="M125 57 L155 57" stroke="#aaa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="160" y="30" width="120" height="55" rx="8" fill="#5a61e0" opacity="0.9"/>
+  <text x="220" y="55" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">EMBED</text>
+  <text x="220" y="72" text-anchor="middle" fill="#d4d6ff" font-family="Source Sans Pro" font-size="9">Tokens → Vectors</text>
+  <path d="M285 57 L315 57" stroke="#aaa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="320" y="30" width="120" height="55" rx="8" fill="#4950c7" opacity="0.9"/>
+  <text x="380" y="55" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">ATTEND</text>
+  <text x="380" y="72" text-anchor="middle" fill="#d4d6ff" font-family="Source Sans Pro" font-size="9">Self-Attention</text>
+  <path d="M445 57 L475 57" stroke="#aaa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="480" y="30" width="120" height="55" rx="8" fill="#363db0" opacity="0.9"/>
+  <text x="540" y="55" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">PREDICT</text>
+  <text x="540" y="72" text-anchor="middle" fill="#d4d6ff" font-family="Source Sans Pro" font-size="9">Next Token</text>
+  <path d="M605 57 L635 57" stroke="#aaa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="640" y="30" width="55" height="55" rx="8" fill="#22278a" opacity="0.9"/>
+  <text x="668" y="62" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="20">🔁</text>
+
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#aaa"/></marker></defs>
+</svg>
+<div class="diagram-caption">The core LLM loop: tokenize text, embed into vectors, compute attention, predict next token, repeat.</div>
+</div>
+
+<p>Earlier this year, I completed <strong>Stanford's CME 295: Transformers & Large Language Models</strong> — a 9-class course that covers the full LLM stack from the ground up. I took handwritten notes across all 33 pages, then turned them into detailed summaries cross-referenced with the official course materials.</p>
+
+<p>This article is the result: a single, comprehensive guide to everything the course covers. Whether you're an engineer looking to understand what's happening inside ChatGPT, a product manager wanting to speak the language, or just curious about how these models actually work — this is for you.</p>
+
+<p>Let's start at the beginning.</p>
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 1 -->
+<div class="class-label">Classes 1 & 2</div>
+<h2>Foundations — How Text Becomes Math</h2>
+
+<p>Before an LLM can do anything, it needs to convert human language into numbers. This happens in two steps: <strong>tokenization</strong> (breaking text into pieces) and <strong>embedding</strong> (turning those pieces into numerical vectors).</p>
+
+<h3>Tokenization</h3>
+<p>A <strong>token</strong> is the smallest unit of text the model works with. You can split text at the word level ("teddy" + "bear"), the sub-word level ("ted" + "##dy" + "bear"), or even the character level. Most modern LLMs use <strong>sub-word tokenization</strong> (via algorithms like Byte-Pair Encoding), which strikes a balance: the vocabulary stays manageable, and the model rarely encounters a word it's never seen before.</p>
+
+<h3>Embeddings</h3>
+<p>Once text is tokenized, each token is mapped to a <strong>dense numerical vector</strong> — its "embedding." These vectors are learned during training, and the magic is that semantically similar words end up close together in this vector space. "King" and "queen" are neighbors; "king" and "bicycle" are far apart.</p>
+
+<p>The similarity between two embeddings is typically measured using <strong>cosine similarity</strong> — essentially the angle between the two vectors. An angle of 0° means identical; 90° means unrelated.</p>
+
+<h3>From RNNs to the Transformer</h3>
+<p>Before the Transformer, the dominant models for processing text were <strong>Recurrent Neural Networks (RNNs)</strong> and their improved variant, <strong>LSTMs</strong>. These process tokens one at a time, left to right, carrying a "hidden state" forward as a form of memory.</p>
+
+<p>The problem? They're inherently <strong>sequential</strong> — you can't process token 5 until you've finished tokens 1 through 4. This makes them slow, and they struggle to remember information from early in long sequences.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- RNN -->
+  <text x="175" y="18" text-anchor="middle" font-family="Source Sans Pro" font-size="13" font-weight="700" fill="#c0392b">RNN: Sequential (slow)</text>
+  <rect x="20" y="60" width="70" height="40" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="55" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#c0392b">Token 1</text>
+  <path d="M95 80 L115 80" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrowR)"/>
+  <rect x="120" y="60" width="70" height="40" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="155" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#c0392b">Token 2</text>
+  <path d="M195 80 L215 80" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrowR)"/>
+  <rect x="220" y="60" width="70" height="40" rx="6" fill="#e74c3c" opacity="0.15" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="255" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#c0392b">Token 3</text>
+  <text x="175" y="130" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#999">Each waits for the previous one ⏳</text>
+
+  <!-- Transformer -->
+  <text x="530" y="18" text-anchor="middle" font-family="Source Sans Pro" font-size="13" font-weight="700" fill="#27ae60">Transformer: Parallel (fast)</text>
+  <rect x="400" y="60" width="70" height="40" rx="6" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="435" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#1e8449">Token 1</text>
+  <rect x="495" y="60" width="70" height="40" rx="6" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="530" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#1e8449">Token 2</text>
+  <rect x="590" y="60" width="70" height="40" rx="6" fill="#27ae60" opacity="0.15" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="625" y="84" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#1e8449">Token 3</text>
+  <!-- Bidirectional arrows -->
+  <path d="M470 70 Q530 40 590 70" fill="none" stroke="#27ae60" stroke-width="1" opacity="0.5"/>
+  <path d="M470 90 Q530 120 590 90" fill="none" stroke="#27ae60" stroke-width="1" opacity="0.5"/>
+  <path d="M435 65 Q530 30 625 65" fill="none" stroke="#27ae60" stroke-width="1" opacity="0.3"/>
+  <text x="530" y="130" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#999">All tokens processed at once ⚡</text>
+  <defs><marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e74c3c"/></marker></defs>
+</svg>
+<div class="diagram-caption">RNNs process tokens sequentially. Transformers process all tokens in parallel via self-attention.</div>
+</div>
+
+<h3>The Transformer & Self-Attention</h3>
+
+<p>The <strong>Transformer</strong>, introduced in Google's 2017 paper <em>"Attention Is All You Need,"</em> solved both problems. Its core innovation is <strong>self-attention</strong>: every token can "look at" every other token in the sequence simultaneously, weighted by relevance.</p>
+
+<p>How? Through three learned projections called <strong>Query</strong> (what am I looking for?), <strong>Key</strong> (what do I contain?), and <strong>Value</strong> (what information do I carry?). The attention score between two tokens is the dot product of one's Query and the other's Key:</p>
+
+<div class="formula">Attention(Q, K, V) = softmax(Q·Kᵀ / √dₖ) · V</div>
+
+<p>The division by √dₖ prevents values from growing too large. The softmax turns scores into probabilities. And since this is all matrix multiplication, it runs <strong>beautifully on GPUs</strong>.</p>
+
+<p><strong>Multi-Head Attention</strong> takes this further: instead of one attention computation, the model runs several in parallel (each a "head"), letting it capture different types of relationships — syntax in one head, semantics in another.</p>
+
+<h3>Position Matters</h3>
+
+<p>Since attention treats input as a set (no inherent order), the model needs <strong>position embeddings</strong> to know that "the cat sat on the mat" is different from "the mat sat on the cat." Modern LLMs use <strong>Rotary Position Embeddings (RoPE)</strong>, which elegantly encode relative position by rotating Query and Key vectors — the dot product naturally captures how far apart two tokens are.</p>
+
+<h3>Three Flavors of Transformer</h3>
+
+<table>
+  <tr><th>Type</th><th>Sees</th><th>Good For</th><th>Examples</th></tr>
+  <tr><td><strong>Encoder-only</strong></td><td>All tokens (both directions)</td><td>Understanding & classification</td><td>BERT</td></tr>
+  <tr><td><strong>Decoder-only</strong></td><td>Only past tokens (left-to-right)</td><td>Text generation</td><td>GPT, LLaMA, Claude</td></tr>
+  <tr><td><strong>Encoder-decoder</strong></td><td>Both (encoder bidirectional, decoder causal)</td><td>Translation, summarization</td><td>T5</td></tr>
+</table>
+
+<p>Virtually all modern LLMs — GPT-4, Claude, LLaMA, Gemini, DeepSeek — are <strong>decoder-only</strong>.</p>
+
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 3-4 -->
+<div class="class-label">Classes 3 & 4</div>
+<h2>Scaling — Building and Training LLMs</h2>
+
+<h3>What Makes a Model "Large"?</h3>
+<p>An LLM is simply a Transformer-based model with <strong>billions of parameters</strong> trained on <strong>hundreds of billions of tokens</strong>. The "large" part is what gives these models their remarkable generality — enough parameters to encode vast knowledge, trained on enough data to learn the patterns of language.</p>
+
+<h3>Mixture of Experts (MoE)</h3>
+<p>Here's a clever insight: not every parameter needs to activate for every input. <strong>Mixture of Experts</strong> replaces the standard feed-forward layers with multiple smaller "expert" networks and a learned gate that routes each token to the most relevant experts.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="20" text-anchor="middle" font-family="Source Sans Pro" font-size="14" font-weight="700" fill="#333">Mixture of Experts — Sparse Routing</text>
+  
+  <!-- Input -->
+  <rect x="30" y="80" width="80" height="40" rx="8" fill="#6B73FF" opacity="0.9"/>
+  <text x="70" y="105" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="600">Token</text>
+  
+  <!-- Gate -->
+  <rect x="170" y="80" width="70" height="40" rx="8" fill="#f39c12" opacity="0.9"/>
+  <text x="205" y="105" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="600">Gate</text>
+  <path d="M115 100 L165 100" stroke="#aaa" stroke-width="2" marker-end="url(#arrowG)"/>
+  
+  <!-- Experts -->
+  <rect x="310" y="30" width="90" height="32" rx="6" fill="#27ae60" opacity="0.85"/>
+  <text x="355" y="51" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="600">Expert 1 ✓</text>
+  
+  <rect x="310" y="75" width="90" height="32" rx="6" fill="#ddd" opacity="0.7"/>
+  <text x="355" y="96" text-anchor="middle" fill="#999" font-family="Source Sans Pro" font-size="11">Expert 2 ✗</text>
+  
+  <rect x="310" y="120" width="90" height="32" rx="6" fill="#27ae60" opacity="0.85"/>
+  <text x="355" y="141" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="600">Expert 3 ✓</text>
+  
+  <rect x="310" y="165" width="90" height="32" rx="6" fill="#ddd" opacity="0.7"/>
+  <text x="355" y="186" text-anchor="middle" fill="#999" font-family="Source Sans Pro" font-size="11">Expert 4 ✗</text>
+  
+  <path d="M245 95 L305 46" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrowGn)"/>
+  <path d="M245 100 L305 91" stroke="#ccc" stroke-width="1" stroke-dasharray="4"/>
+  <path d="M245 105 L305 136" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrowGn)"/>
+  <path d="M245 110 L305 181" stroke="#ccc" stroke-width="1" stroke-dasharray="4"/>
+  
+  <!-- Output -->
+  <rect x="470" y="80" width="80" height="40" rx="8" fill="#6B73FF" opacity="0.9"/>
+  <text x="510" y="105" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="600">Output</text>
+  <path d="M405 46 L465 95" stroke="#27ae60" stroke-width="1.5"/>
+  <path d="M405 136 L465 105" stroke="#27ae60" stroke-width="1.5"/>
+  
+  <text x="350" y="198" text-anchor="middle" font-family="Source Sans Pro" font-size="11" fill="#999">Only 2 of 4 experts activate — massive efficiency gain</text>
+  
+  <defs>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#aaa"/></marker>
+    <marker id="arrowGn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#27ae60"/></marker>
+  </defs>
+</svg>
+<div class="diagram-caption">In Sparse MoE, a gate routes each token to only the top-K experts. Inactive experts (gray) cost nothing.</div>
+</div>
+
+<p>In <strong>Sparse MoE</strong>, only the top-K experts (usually 1 or 2) are activated per token. This means a model can have 671 billion total parameters but only use ~37 billion per token (like DeepSeek-V3). You get the quality of a massive model at a fraction of the compute.</p>
+
+<h3>Pre-training — The Expensive Part</h3>
+
+<p>Pre-training is where the model learns language by predicting the next token on a massive corpus. It's the most expensive step by far — frontier models cost tens to hundreds of millions of dollars to train, running for weeks on thousands of GPUs.</p>
+
+<p>The <strong>Chinchilla scaling law</strong> taught the field an important lesson: model size and training data should scale roughly in proportion. Many early models were "undertrained" — too many parameters, not enough data.</p>
+
+<h3>Making Training Physically Possible</h3>
+
+<p>Large models don't fit on a single GPU. Two strategies help:</p>
+<p><strong>Data parallelism</strong> splits the training data across GPUs (each holds a full model copy). <strong>Model parallelism</strong> splits the model itself across GPUs. In practice, both are combined.</p>
+
+<p><strong>Flash Attention</strong> is an exact method that dramatically speeds up attention by cleverly using the GPU's fast on-chip SRAM instead of constantly reading/writing to slower main memory. It's now standard in every serious LLM pipeline.</p>
+
+<p><strong>Quantization</strong> reduces the precision of model weights (from 32-bit to 8-bit or 4-bit) to shrink the memory footprint. A 70B model goes from ~280GB in full precision to ~35GB in 4-bit quantization — making it possible to run on a single consumer GPU.</p>
+
+<h3>How the Model Generates Text</h3>
+
+<p>At inference time, the model outputs a probability distribution over its vocabulary for each next token. The <strong>decoding strategy</strong> determines how to pick from that distribution:</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="20" text-anchor="middle" font-family="Source Sans Pro" font-size="14" font-weight="700" fill="#333">Temperature Controls Creativity</text>
+  
+  <!-- Low temp -->
+  <text x="175" y="50" text-anchor="middle" font-family="Source Sans Pro" font-size="12" font-weight="600" fill="#2c3e50">Low Temperature (T→0)</text>
+  <rect x="80" y="135" width="40" height="15" rx="3" fill="#6B73FF" opacity="0.15"/><text x="100" y="146" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#888">the</text>
+  <rect x="125" y="70" width="40" height="80" rx="3" fill="#6B73FF" opacity="0.9"/><text x="145" y="165" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#333">cat</text>
+  <rect x="170" y="125" width="40" height="25" rx="3" fill="#6B73FF" opacity="0.25"/><text x="190" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#888">dog</text>
+  <rect x="215" y="140" width="40" height="10" rx="3" fill="#6B73FF" opacity="0.1"/><text x="235" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#aaa">fish</text>
+  <line x1="75" y1="150" x2="260" y2="150" stroke="#ddd" stroke-width="1"/>
+  <text x="175" y="185" text-anchor="middle" font-family="Source Sans Pro" font-size="10" fill="#999">Deterministic — always picks "cat"</text>
+  
+  <!-- High temp -->
+  <text x="525" y="50" text-anchor="middle" font-family="Source Sans Pro" font-size="12" font-weight="600" fill="#2c3e50">High Temperature (T≫1)</text>
+  <rect x="430" y="105" width="40" height="45" rx="3" fill="#e74c3c" opacity="0.6"/><text x="450" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#888">the</text>
+  <rect x="475" y="95" width="40" height="55" rx="3" fill="#e74c3c" opacity="0.7"/><text x="495" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#333">cat</text>
+  <rect x="520" y="100" width="40" height="50" rx="3" fill="#e74c3c" opacity="0.65"/><text x="540" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#888">dog</text>
+  <rect x="565" y="110" width="40" height="40" rx="3" fill="#e74c3c" opacity="0.5"/><text x="585" y="162" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#888">fish</text>
+  <line x1="425" y1="150" x2="610" y2="150" stroke="#ddd" stroke-width="1"/>
+  <text x="525" y="185" text-anchor="middle" font-family="Source Sans Pro" font-size="10" fill="#999">Creative — any token could be picked</text>
+</svg>
+<div class="diagram-caption">Low temperature sharpens the distribution (deterministic). High temperature flattens it (creative but risky).</div>
+</div>
+
+<p><strong>Top-K sampling</strong> restricts choices to the K most probable tokens. <strong>Top-p (nucleus) sampling</strong> dynamically includes tokens until their cumulative probability reaches a threshold. In practice, temperature is combined with these methods to control the quality-creativity tradeoff.</p>
+
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 5-6 -->
+<div class="class-label">Classes 5 & 6</div>
+<h2>Alignment — Teaching the Model to Behave</h2>
+
+<p>A pre-trained model knows a lot about language, but it doesn't yet know how to be <em>helpful</em>. It might generate toxic content, follow instructions poorly, or confidently state falsehoods. The post-training pipeline fixes this in two stages.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="25" width="170" height="50" rx="10" fill="#3498db" opacity="0.85"/>
+  <text x="105" y="47" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="700">Pre-training</text>
+  <text x="105" y="63" text-anchor="middle" fill="#d5e8f7" font-family="Source Sans Pro" font-size="10">Learn language</text>
+  
+  <path d="M195 50 L245 50" stroke="#aaa" stroke-width="2" marker-end="url(#arrowB)"/>
+  
+  <rect x="250" y="25" width="170" height="50" rx="10" fill="#e67e22" opacity="0.85"/>
+  <text x="335" y="47" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="700">Fine-tuning (SFT)</text>
+  <text x="335" y="63" text-anchor="middle" fill="#fde3c8" font-family="Source Sans Pro" font-size="10">Learn to follow instructions</text>
+  
+  <path d="M425 50 L475 50" stroke="#aaa" stroke-width="2" marker-end="url(#arrowB)"/>
+  
+  <rect x="480" y="25" width="190" height="50" rx="10" fill="#9b59b6" opacity="0.85"/>
+  <text x="575" y="47" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="700">Preference Tuning</text>
+  <text x="575" y="63" text-anchor="middle" fill="#e8d5f0" font-family="Source Sans Pro" font-size="10">Demote bad answers</text>
+  
+  <defs><marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#aaa"/></marker></defs>
+</svg>
+<div class="diagram-caption">The three-stage LLM training pipeline: pre-training → fine-tuning → preference tuning.</div>
+</div>
+
+<h3>Stage 1: Supervised Fine-Tuning (SFT)</h3>
+<p>Train the model on curated (instruction, ideal response) pairs. When focused on instructions, this is called <strong>instruction tuning</strong> — it's what transforms a raw language model into a conversational assistant. Data quality is everything: garbage in, garbage out.</p>
+
+<p><strong>LoRA (Low-Rank Adaptation)</strong> makes this affordable: instead of updating all billions of parameters, freeze the original weights and learn two tiny matrices that approximate the update. This reduces trainable parameters to ~0.1% of the model — making fine-tuning possible even on modest hardware.</p>
+
+<h3>Stage 2: Preference Tuning</h3>
+<p>SFT teaches the model what to do. Preference tuning teaches it what <em>not</em> to do. The key insight: it's much easier for humans to say "response A is better than response B" than to write the perfect response from scratch.</p>
+
+<h4>RLHF (Reinforcement Learning from Human Feedback)</h4>
+<p>The classic approach: (1) Train a <strong>Reward Model</strong> on human preference data — it learns to score responses. (2) Use <strong>PPO</strong> (Proximal Policy Optimization) to update the LLM, maximizing reward scores while staying close to the original model (to prevent "reward hacking" — gaming the reward model with degenerate outputs).</p>
+
+<h4>DPO (Direct Preference Optimization)</h4>
+<p>A simpler alternative that skips the reward model entirely. DPO rewrites the RL objective as a standard supervised loss function operating directly on preference pairs. Fewer hyperparameters, more stable training, lower compute cost. It's become very popular in open-source LLM pipelines.</p>
+
+<h3>Reasoning Models — Teaching LLMs to Think</h3>
+<p>Standard LLMs jump straight from question to answer. <strong>Reasoning models</strong> produce an explicit chain of thought first — they "think out loud" before answering.</p>
+
+<p>The breakthrough: instead of training on human-written reasoning traces, you can use <strong>reinforcement learning with verifiable rewards</strong>. For math and code, correctness is easy to check automatically. The model learns to reason through trial and error.</p>
+
+<p><strong>GRPO (Group Relative Policy Optimization)</strong>, used by DeepSeek, simplifies this further: generate multiple answers per question, reward each, and compute advantages relative to the group average. No separate reward model or value model needed.</p>
+
+<div class="highlight-box">
+  <strong>DeepSeek R1's training recipe:</strong> Pre-train → Small-scale SFT with human-edited reasoning traces → GRPO with reasoning data → Large-scale SFT mixing ~600K reasoning pairs with ~200K general pairs. This four-stage approach produced one of the strongest open reasoning models.
+</div>
+
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 7 -->
+<div class="class-label">Class 7</div>
+<h2>Going Agentic — RAG, Tools & Agents</h2>
+
+<p>Even the best LLM has two fundamental limitations: its knowledge is <strong>frozen</strong> at training time, and it can only <strong>generate text</strong> — it can't interact with the world. This class addresses both.</p>
+
+<h3>RAG (Retrieval-Augmented Generation)</h3>
+<p>Instead of relying solely on memorized knowledge, <strong>fetch relevant information</strong> from an external knowledge base and inject it into the prompt. The recipe:</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="20" text-anchor="middle" font-family="Source Sans Pro" font-size="14" font-weight="700" fill="#333">RAG Pipeline</text>
+  
+  <!-- Knowledge base -->
+  <rect x="20" y="55" width="100" height="80" rx="8" fill="#f4f4f4" stroke="#ddd" stroke-width="1.5"/>
+  <text x="70" y="78" text-anchor="middle" font-family="Source Sans Pro" font-size="10" fill="#888">📄 📄 📄</text>
+  <text x="70" y="95" text-anchor="middle" font-family="Source Sans Pro" font-size="11" font-weight="600" fill="#555">Knowledge</text>
+  <text x="70" y="110" text-anchor="middle" font-family="Source Sans Pro" font-size="11" font-weight="600" fill="#555">Base</text>
+  <text x="70" y="125" text-anchor="middle" font-family="Source Sans Pro" font-size="9" fill="#aaa">(chunked + embedded)</text>
+  
+  <!-- Retriever -->
+  <rect x="180" y="65" width="100" height="50" rx="8" fill="#e67e22" opacity="0.85"/>
+  <text x="230" y="88" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">Retrieve</text>
+  <text x="230" y="103" text-anchor="middle" fill="#fde3c8" font-family="Source Sans Pro" font-size="9">Find relevant chunks</text>
+  <path d="M125 90 L175 90" stroke="#aaa" stroke-width="1.5" marker-end="url(#arrowB)"/>
+  
+  <!-- Query -->
+  <rect x="180" y="130" width="100" height="28" rx="6" fill="#6B73FF" opacity="0.2" stroke="#6B73FF" stroke-width="1"/>
+  <text x="230" y="149" text-anchor="middle" font-family="Source Sans Pro" font-size="10" fill="#6B73FF" font-weight="600">User Question</text>
+  <path d="M230 130 L230 120" stroke="#6B73FF" stroke-width="1" marker-end="url(#arrowP)"/>
+  
+  <!-- Augment -->
+  <rect x="340" y="65" width="100" height="50" rx="8" fill="#3498db" opacity="0.85"/>
+  <text x="390" y="88" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="11" font-weight="700">Augment</text>
+  <text x="390" y="103" text-anchor="middle" fill="#d5e8f7" font-family="Source Sans Pro" font-size="9">Add to prompt</text>
+  <path d="M285 90 L335 90" stroke="#aaa" stroke-width="1.5" marker-end="url(#arrowB)"/>
+  
+  <!-- LLM -->
+  <rect x="500" y="65" width="80" height="50" rx="8" fill="#9b59b6" opacity="0.85"/>
+  <text x="540" y="88" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="700">LLM</text>
+  <text x="540" y="103" text-anchor="middle" fill="#e8d5f0" font-family="Source Sans Pro" font-size="9">Generate</text>
+  <path d="M445 90 L495 90" stroke="#aaa" stroke-width="1.5" marker-end="url(#arrowB)"/>
+  
+  <!-- Answer -->
+  <rect x="630" y="70" width="55" height="40" rx="8" fill="#27ae60" opacity="0.85"/>
+  <text x="658" y="95" text-anchor="middle" fill="#fff" font-family="Source Sans Pro" font-size="12" font-weight="700">A</text>
+  <path d="M585 90 L625 90" stroke="#aaa" stroke-width="1.5" marker-end="url(#arrowB)"/>
+  
+  <defs><marker id="arrowP" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 10 L 5 0 L 10 10 z" fill="#6B73FF"/></marker></defs>
+</svg>
+<div class="diagram-caption">RAG: Retrieve relevant chunks → Augment the prompt → Generate an informed answer.</div>
+</div>
+
+<p>Retrieval typically uses <strong>semantic search</strong> (encode query and chunks into vectors, find closest matches) followed by a <strong>re-ranking</strong> step for precision. <strong>Hybrid search</strong> combines this with traditional keyword matching (BM25) for the best of both worlds.</p>
+
+<h3>Tool Calling</h3>
+<p>RAG handles unstructured text. <strong>Tool calling</strong> handles everything else — APIs, databases, calculators, code interpreters. The model decides when to use a tool, generates the function call, the system executes it, and the result is fed back to the model.</p>
+
+<p><strong>MCP (Model Context Protocol)</strong>, developed by Anthropic, standardizes this communication — a universal plug that lets any model connect to any tool.</p>
+
+<h3>Agents</h3>
+<p>An <strong>agent</strong> chains multiple LLM calls with tool use to accomplish complex multi-step tasks autonomously. The <strong>ReAct</strong> (Reason + Act) framework structures this as a loop: <em>Observe</em> (what do we know?) → <em>Plan</em> (what to do next?) → <em>Act</em> (execute) → repeat until done.</p>
+
+<p>Safety is paramount: agents that can take real-world actions (send emails, modify files, make API calls) need careful guardrails to prevent harm.</p>
+
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 8 -->
+<div class="class-label">Class 8</div>
+<h2>Evaluation — How Do You Know If It's Any Good?</h2>
+
+<p>Evaluating LLMs is one of the hardest open problems in the field. Unlike traditional ML, there's often no single "correct" answer to compare against.</p>
+
+<h3>Three Approaches</h3>
+
+<p><strong>Human evaluation</strong> is the gold standard but expensive and subjective. <strong>Cohen's Kappa (κ)</strong> measures inter-rater agreement above chance — if two raters agree 80% of the time but chance predicts 50%, κ tells you how meaningful that agreement is.</p>
+
+<p><strong>Rule-based metrics</strong> like BLEU and METEOR measure word overlap with reference texts. They're cheap and reproducible but miss paraphrases and style variation — a semantically perfect answer using different words scores poorly.</p>
+
+<p><strong>LLM-as-a-Judge (LaaJ)</strong> uses a powerful LLM to score outputs. No reference text needed, it generates rationales for its scores, and it correlates well with human ratings when using strong models. But it has biases: it favors responses that appear first (position bias), are longer (verbosity bias), or were generated by itself (self-enhancement bias). Each has known mitigations.</p>
+
+<div class="highlight-box">
+  <strong>Goodhart's Law:</strong> "When a measure becomes a target, it ceases to be a good measure." Once model developers optimize for specific benchmarks, those benchmarks lose their discriminative power. This is why the field constantly needs new evaluation methods.
+</div>
+
+
+<div class="divider">• • •</div>
+
+<!-- CLASS 9 -->
+<div class="class-label">Class 9</div>
+<h2>What Comes Next — Beyond the Transformer</h2>
+
+<h3>Vision Transformers</h3>
+<p>The Transformer can process images too: split an image into patches, flatten them into vectors, add positional embeddings, and feed them through the same architecture. This is the <strong>Vision Transformer (ViT)</strong>, and it's what enables multimodal models that handle text and images together.</p>
+
+<h3>Diffusion-Based LLMs</h3>
+<p>Standard LLMs generate one token at a time — inherently sequential. <strong>Masked Diffusion Models</strong> borrow from image diffusion: randomly mask tokens, then learn to unmask them. Since unmasking can happen at all positions simultaneously, generation <strong>can be parallelized</strong> — achieving ~10x faster token throughput. Performance is still catching up to the best autoregressive models, but the potential is enormous.</p>
+
+<h3>Future Trends</h3>
+<p>The field is moving toward <strong>modality convergence</strong> (techniques transfer across text, images, audio), <strong>efficiency-first design</strong> (best performance per dollar, not just biggest model), and <strong>hardware co-design</strong> (chips optimized for specific model architectures). The core principles — attention, scaling, alignment, evaluation — will remain the intellectual backbone regardless of which architectures win.</p>
+
+
+<div class="divider">• • •</div>
+
+<h2>Final Thoughts</h2>
+
+<p>If there's one thing I took away from this course, it's that modern LLMs are not magic — they're engineering. Every component, from how text is tokenized to how the model is taught not to misbehave, involves deliberate design choices with real trade-offs. Understanding these choices is what separates someone who uses LLMs from someone who can reason about them.</p>
+
+<p>I hope this guide gives you a solid foundation to do just that.</p>
+
+<div class="tags">
+  <span class="tag">Machine Learning</span>
+  <span class="tag">LLM</span>
+  <span class="tag">Transformers</span>
+  <span class="tag">Artificial Intelligence</span>
+  <span class="tag">Deep Learning</span>
+  <span class="tag">Stanford</span>
+  <span class="tag">NLP</span>
+</div>
+
+<div class="article-footer">
+  <p><strong>References & Resources</strong></p>
+  <p>This article is based on <strong>Stanford's CME 295: Transformers & Large Language Models</strong> (Spring 2025), taught using the "Super Study Guide" by Afshine Amidi and Shervine Amidi.</p>
+  <p>📘 Course website: <a href="https://cme295.stanford.edu">cme295.stanford.edu</a></p>
+  <p>📗 Super Study Guide: <a href="https://superstudy.guide">superstudy.guide</a></p>
+  <p>📄 VIP Cheatsheet: Available on the course website</p>
+  <p style="margin-top:16px;"><em>All diagrams and summaries are my own, created from handwritten class notes cross-referenced with the official course materials.</em></p>
+</div>
+
+</body>
+</html>
